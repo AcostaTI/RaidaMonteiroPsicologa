@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { JsonLd } from "@/components/json-ld";
 import { siteConfig, siteUrl } from "@/config/site";
 import "./globals.css";
@@ -84,6 +83,26 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR">
+      <head>
+        {/*
+         * Google tag (gtag.js) do Google Ads, escrita literalmente no <head>.
+         * Nao use next/script aqui: com ele a tag so aparece no HTML como
+         * preload e e injetada via JS, e o verificador do Google Ads nao a detecta.
+         */}
+        {siteConfig.googleAdsId && (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.googleAdsId}`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${siteConfig.googleAdsId}');`,
+              }}
+            />
+          </>
+        )}
+      </head>
       <body>
         {/* Estilos de .skip-link em src/styles/base.css. */}
         <a href="#conteudo" className="skip-link">
@@ -91,21 +110,6 @@ export default function RootLayout({
         </a>
         {children}
         <JsonLd />
-        {/* Google tag (gtag.js) do Google Ads. afterInteractive nao bloqueia a renderizacao. */}
-        {siteConfig.googleAdsId && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.googleAdsId}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-ads-gtag" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${siteConfig.googleAdsId}');`}
-            </Script>
-          </>
-        )}
       </body>
     </html>
   );
