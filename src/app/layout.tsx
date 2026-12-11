@@ -97,7 +97,7 @@ export default function RootLayout({
             />
             <script
               dangerouslySetInnerHTML={{
-                __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${siteConfig.googleAdsId}');`,
+                __html: `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${siteConfig.googleAdsId}'); gtag('event', 'conversion', { 'send_to': '${siteConfig.googleAdsId}/${siteConfig.googleAdsPageViewLabel}', 'value': 1.0, 'currency': 'BRL' });`,
               }}
             />
           </>

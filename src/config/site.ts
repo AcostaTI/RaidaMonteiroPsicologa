@@ -115,6 +115,8 @@ export const siteConfig = {
 
   /** ID da tag do Google Ads (gtag.js). Deixe vazio para nao carregar a tag. */
   googleAdsId: "AW-942920963",
+  /** Rotulo da conversao "Visualizacao de pagina" (o trecho depois da barra no send_to). */
+  googleAdsPageViewLabel: "pRQBCIS86rkdEIOqz8ED",
 
   /** Credito de desenvolvimento, exibido na linha inferior do rodape. */
   developer: {
