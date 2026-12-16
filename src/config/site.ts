@@ -97,7 +97,7 @@ export const siteConfig = {
   recess: {
     enabled: true as boolean,
     start: { iso: "2026-12-15", label: "15/12/2026" },
-    end: { iso: "2027-01-15", label: "15/01/2027" },
+    end: { iso: "2027-01-13", label: "13/01/2027" },
     greeting: "Desejamos a você um Feliz Natal e um próspero Ano Novo!",
   },
 
