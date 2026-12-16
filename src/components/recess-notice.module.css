@@ -1,0 +1,90 @@
+/* `margin: auto` devolve a centralização do <dialog>, zerada pelo reset. */
+.dialog {
+  width: calc(100% - 2rem);
+  max-width: 30rem;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-3xl);
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  box-shadow: var(--shadow-2xl);
+}
+
+.dialog[open] {
+  animation: aparecer 250ms ease;
+}
+
+.dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+}
+
+/* Trava a rolagem da página enquanto o modal está aberto. */
+body:has(.dialog[open]) {
+  overflow: hidden;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2.5rem 1.5rem 2rem;
+  text-align: center;
+}
+
+.close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.5rem;
+  color: var(--color-muted-foreground);
+  transition: color var(--transition);
+}
+
+.close:hover {
+  color: var(--color-foreground);
+}
+
+.icon {
+  composes: iconCircle from "../styles/shared.module.css";
+  --icon-circle-size: 5rem;
+  background-color: var(--color-primary-strong);
+  color: var(--on-dark-strong);
+}
+
+.title {
+  font-size: var(--text-3xl);
+}
+
+.text {
+  composes: stackTight from "../styles/shared.module.css";
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+/* Evita que uma data seja quebrada entre duas linhas. */
+.text time {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.greeting {
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
+.confirm {
+  composes: btnPrimary from "../styles/shared.module.css";
+}

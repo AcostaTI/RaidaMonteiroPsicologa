@@ -90,6 +90,17 @@ export const siteConfig = {
    */
   attendanceNote: "Atendimento presencial e online",
 
+  /**
+   * Modal de recesso, aberto ao acessar o site. A pagina e estatica, entao o aviso NAO
+   * some sozinho: no retorno, mude `enabled` para false e publique de novo.
+   */
+  recess: {
+    enabled: true as boolean,
+    start: { iso: "2026-12-15", label: "15/12/2026" },
+    end: { iso: "2027-01-15", label: "15/01/2027" },
+    greeting: "Desejamos a você um Feliz Natal e um próspero Ano Novo!",
+  },
+
   /** Horarios exibidos na secao de contato. */
   openingHours: [
     { label: "Segunda a Sexta", value: "8h às 18h" },
